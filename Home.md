@@ -1,7 +1,7 @@
 Welcome to the BrauSteuerung wiki!
 
 # System
-Ubuntu 19.10 (ARM) minimal
+Ubuntu 19.10 (ARM) minimal/server
 
 # IO Driver
 /boot/firmware/usercfg.txt
