@@ -4,8 +4,10 @@ Welcome to the BrauSteuerung wiki!
 Ubuntu 19.10 (ARM) minimal
 
 # IO Driver
-/boot/firmware/config_usr.txt (or similar...)  
-  edit for device tree overlay
+/boot/firmware/usercfg.txt
+  edit for device tree overlay:  
+    `dtoverlay=w1-gpio,gpiopin=26,pullup=on`
+
 
 manual:  
  lsmod   
