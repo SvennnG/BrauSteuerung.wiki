@@ -54,7 +54,7 @@ WantedBy=multi-user.target
  sudo systemctl enable dhclient.service  
   
 
-# Mysql:
+# Mysql
 ##### root / braupi2
 (allowed from localhost + others)
 
