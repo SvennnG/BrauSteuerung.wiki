@@ -15,7 +15,7 @@
 `touch log/Maischen.log`  
 
 `# wait until an i2c address is not -- (should be 20 for the display)`  
-`wc=`i2cdetect -y 1 | tr -cd '-' | wc -c``  
+`wc=\`i2cdetect -y 1 | tr -cd '-' | wc -c\``  
 `while [[ $wc != 232 ]]; do`  
 	`sleep 1`  
         `echo "WC is (!232) $wc"`  
@@ -32,33 +32,33 @@
 ## Service erstellen
 -> sudo nano /lib/systemd/system/brausteuerung.service  
 
-`#########################################################################`
-`#`
-`# Brausteuerung.service`
-`# systemd service: start Brausteuerung on start`
-`#`
-`#########################################################################`
+`#########################################################################`  
+`#`  
+`# Brausteuerung.service`  
+`# systemd service: start Brausteuerung on start`  
+`#`  
+`#########################################################################`  
 
-`[Unit]`
-`Description=Runs the Brausteurerung as a service. /home/sven/BrauSteuerung/run.py`
-`After=rsyslog.service`
-`After=mysql.service`
-
-`[Service]`
-`Type=simple`
-`User=root`
-`Group=root`
-`PIDFile=/home/sven/BrauSteuerung/.pid`
-`WorkingDirectory=/home/sven/BrauSteuerung/`
-`SyslogIdentifier=brausteuerung`
-`StandardOutput=syslog`
-`StandardError=syslog`
-`ExecStart=/home/sven/BrauSteuerung/start.sh`
-
-`[Install]`
-`WantedBy=multi-user.target`
-
-`# EOF`
+`[Unit]`  
+`Description=Runs the Brausteurerung as a service. /home/sven/BrauSteuerung/run.py`  
+`After=rsyslog.service`  
+`After=mysql.service`  
+  
+`[Service]`  
+`Type=simple`  
+`User=root`  
+`Group=root`  
+`PIDFile=/home/sven/BrauSteuerung/.pid`  
+`WorkingDirectory=/home/sven/BrauSteuerung/`  
+`SyslogIdentifier=brausteuerung`  
+`StandardOutput=syslog`  
+`StandardError=syslog`  
+`ExecStart=/home/sven/BrauSteuerung/start.sh`  
+  
+`[Install]`    
+`WantedBy=multi-user.target`  
+  
+`# EOF`  
 
 
 * -> Speichern, Schließen
